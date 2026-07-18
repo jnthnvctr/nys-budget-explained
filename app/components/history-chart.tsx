@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { fundLenses, history, sources, type FundKey } from "@/app/data/budget";
+import { cbcChecks, fundLenses, history, sources, type FundKey } from "@/app/data/budget";
 import { formatBillions, percentChange } from "@/app/lib/budget";
 
 type Basis = "nominal" | "real" | "resident" | "index";
@@ -66,6 +66,18 @@ export function HistoryChart() {
         </div>
       </div>
       <p className="chart-note">{history.note}</p>
+      <aside className="cbc-history-check">
+        <div>
+          <p className="eyebrow">CBC adjusted spending check</p>
+          <h3>${cbcChecks.adjustedSpending.excessOverInflation}B faster than inflation</h3>
+          <p>CBC adjusts State Operating Funds for off-budget shifts, timing and reclassifications. On that series, spending rises from ${cbcChecks.adjustedSpending.start}B in FY {cbcChecks.adjustedSpending.startYear} to ${cbcChecks.adjustedSpending.end}B in FY {cbcChecks.adjustedSpending.endYear}; inflation alone would put it near ${cbcChecks.adjustedSpending.inflationBenchmark}B.</p>
+        </div>
+        <div className="cbc-history-bars" role="img" aria-label="CBC adjusted State Operating Funds spending in 2027 compared with an inflation benchmark">
+          <span><i style={{ "--cbc-width": `${(cbcChecks.adjustedSpending.inflationBenchmark / cbcChecks.adjustedSpending.end) * 100}%` } as React.CSSProperties} />Inflation path <strong>${cbcChecks.adjustedSpending.inflationBenchmark}B</strong></span>
+          <span><i style={{ "--cbc-width": "100%" } as React.CSSProperties} />CBC adjusted <strong>${cbcChecks.adjustedSpending.end}B</strong></span>
+        </div>
+        <a href={sources.cbc2027.url} target="_blank" rel="noreferrer">Secondary analysis: CBC briefing, pages 7–8 ↗</a>
+      </aside>
       <a className="source-link" href={sources.fy2016.url} target="_blank" rel="noreferrer">Source: FY 2016 and FY 2027 Financial Plans ↗</a>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { revenueFamilies, sources, taxMix } from "@/app/data/budget";
+import { cbcChecks, revenueFamilies, sources, taxMix } from "@/app/data/budget";
 import { formatBillions } from "@/app/lib/budget";
 
 type Selected = { kind: "family"; id: string } | { kind: "tax"; id: string };
@@ -49,6 +49,16 @@ export function RevenueMap() {
               <strong>{formatBillions(item.value)}</strong>
             </button>
           ))}
+        </div>
+        <div className="definition-check">
+          <p className="eyebrow">CBC enacted-budget check</p>
+          <div>
+            <span>Assembly forecast<br /><strong>${cbcChecks.revenue.assemblyPitAndBusiness.toFixed(1)}B</strong></span>
+            <i aria-hidden="true">≈</i>
+            <span>CBC enacted view<br /><strong>${cbcChecks.revenue.cbcPitAndBusiness.toFixed(1)}B</strong></span>
+          </div>
+          <p>The combined PIT + business taxes are closely aligned. The sources classify those two taxes differently, so do not compare the individual PIT and business buckets directly.</p>
+          <a href={sources.cbc2027.url} target="_blank" rel="noreferrer">See CBC briefing, page 5 ↗</a>
         </div>
       </div>
 

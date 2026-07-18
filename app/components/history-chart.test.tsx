@@ -15,4 +15,11 @@ describe("HistoryChart", () => {
     fireEvent.click(screen.getByRole("button", { name: "Per resident" }));
     expect(screen.getByText(/per New Yorker/i)).toBeInTheDocument();
   });
+
+  it("shows CBC's adjusted spending series as a separately defined sanity check", () => {
+    render(<HistoryChart />);
+    expect(screen.getByText(/CBC adjusted spending check/i)).toBeInTheDocument();
+    expect(screen.getByText(/\$41B faster than inflation/i)).toBeInTheDocument();
+    expect(screen.getByText(/off-budget shifts, timing and reclassifications/i)).toBeInTheDocument();
+  });
 });

@@ -10,4 +10,11 @@ describe("FederalBridge", () => {
     expect(screen.getByText(/Reduce eligibility or services/i)).toBeInTheDocument();
     expect(screen.getByText("$11.4B")).toBeInTheDocument();
   });
+
+  it("adds CBC federal cost risks without combining them with official plan rows", () => {
+    render(<FederalBridge />);
+    expect(screen.getByText(/CBC risk check/i)).toBeInTheDocument();
+    expect(screen.getByText("$205M")).toBeInTheDocument();
+    expect(screen.getByText("$1.2B")).toBeInTheDocument();
+  });
 });

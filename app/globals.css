@@ -133,6 +133,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--dedicated); out
 .tax-bars button span { color: var(--ink); font-size: 12px; font-weight: 700; }
 .tax-bars button i { display: block; width: var(--share); min-width: 4px; height: 18px; background: var(--state); }
 .tax-bars button strong { padding-left: 12px; }
+.definition-check { margin-top: 26px; padding: 22px; border: 1px dashed var(--ink); background: color-mix(in srgb, var(--dedicated) 16%, var(--paper)); }
+.definition-check > div { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin: 16px 0; }
+.definition-check > div span { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+.definition-check > div strong { display: inline-block; margin-top: 5px; font: 30px/1 var(--display); color: var(--state); }
+.definition-check > p:last-of-type { max-width: 760px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.definition-check a { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
 .selection-note { margin: 45px 0 0 auto; max-width: 620px; padding: 30px; border: 1px solid var(--ink); background: var(--white); }
 .selection-note h3 { margin: 0 0 12px; font: 36px/1 var(--display); }
 .selection-note > p:not(.eyebrow):not(.big-share) { font: 18px/1.45 var(--display); }
@@ -182,6 +188,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--dedicated); out
 .history-change { align-self: center; text-align: center; }
 .history-change strong { display: block; margin-top: 12px; font: 58px/1 var(--display); color: var(--risk); }
 .chart-note { margin: 22px 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.cbc-history-check { margin: 45px 0 22px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 55px; border: 1px dashed var(--ink); background: var(--white); }
+.cbc-history-check h3, .cbc-check-heading h3, .cbc-federal-check h3 { margin: 6px 0 14px; font: 30px/1.05 var(--display); }
+.cbc-history-check p:not(.eyebrow), .cbc-check-heading p:not(.eyebrow), .cbc-federal-check p:not(.eyebrow) { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.cbc-history-check > a, .cbc-outlook-check > a, .cbc-federal-check > a { grid-column: 1 / -1; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.cbc-history-bars { align-self: center; }
+.cbc-history-bars span { position: relative; min-height: 42px; padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; isolation: isolate; font-size: 10px; text-transform: uppercase; }
+.cbc-history-bars i { position: absolute; z-index: -1; inset: 5px auto 5px 0; width: var(--cbc-width); background: color-mix(in srgb, var(--state) 30%, white); }
+.cbc-history-bars span:last-child i { background: color-mix(in srgb, var(--risk) 35%, white); }
 
 .outlook-summary { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 60px; border-block: 3px double var(--ink); }
 .outlook-summary > div { min-height: 170px; padding: 22px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; }
@@ -197,6 +211,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--dedicated); out
 .outlook-bar i { position: absolute; inset: 0 auto 0 0; z-index: -1; background: color-mix(in srgb, var(--recurring) 45%, white); }
 .outlook-bar--spend i { background: color-mix(in srgb, var(--risk) 42%, white); }
 .outlook-row > strong { text-align: right; color: var(--risk); font-size: 12px; }
+.cbc-outlook-check { margin: 55px 0 25px; padding: 30px; border: 1px dashed var(--ink); background: var(--white); }
+.cbc-outlook-check { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px 55px; }
+.gap-ladder > div { min-height: 62px; padding: 10px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--rule); }
+.gap-ladder span, .reserve-stress span { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+.gap-ladder strong { color: var(--risk); font: 34px/1 var(--display); }
+.reserve-stress { grid-column: 1 / -1; padding: 20px 0; display: grid; grid-template-columns: 1fr auto auto 1fr auto; gap: 18px; align-items: center; border-block: 3px double var(--ink); }
+.reserve-stress strong { font: 36px/1 var(--display); }
+.reserve-stress strong:last-child { color: var(--risk); }
+.cbc-outlook-check > .chart-note { grid-column: 1 / -1; margin: 0; }
 .section-break { max-width: 1100px; margin: 120px auto 55px; padding-top: 22px; border-top: 1px solid var(--ink); }
 .section-break h3 { max-width: 820px; margin: 0; font: 42px/1.08 var(--display); letter-spacing: -.03em; }
 .federal-bridge { display: grid; grid-template-columns: .65fr 1.35fr; gap: 70px; }
@@ -211,6 +234,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--dedicated); out
 .pressure-values strong:last-child { color: var(--risk); text-align: right; }
 .pressure-list p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .federal-bridge > .chart-note, .federal-bridge > .source-link { grid-column: 1 / -1; }
+.cbc-federal-check { grid-column: 1 / -1; margin-top: 18px; padding: 28px; border: 1px dashed var(--ink); background: var(--white); }
+.cbc-federal-check > div { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0; border-block: 1px solid var(--ink); }
+.cbc-federal-check > div span { min-height: 110px; padding: 18px; display: flex; flex-direction: column; border-right: 1px solid var(--ink); font-size: 11px; line-height: 1.45; }
+.cbc-federal-check > div span:last-child { border-right: 0; }
+.cbc-federal-check > div strong { margin-bottom: 12px; color: var(--risk); font: 38px/1 var(--display); }
 .placeholder-viz { min-height: 380px; max-width: 1100px; margin: 0 auto; border: 1px solid currentColor; padding: 30px; display: flex; gap: 8px; align-items: end; background: repeating-linear-gradient(-45deg, transparent, transparent 10px, color-mix(in srgb, currentColor 5%, transparent) 10px, color-mix(in srgb, currentColor 5%, transparent) 11px); }
 .placeholder-viz p { align-self: start; margin: 0 auto 0 0; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; }
 .placeholder-viz span { padding: 12px; background: var(--state); color: white; }
@@ -262,6 +290,11 @@ footer a { justify-self: end; }
   .history-plot { grid-template-columns: 1fr 1fr; }
   .history-change { grid-column: 1 / -1; grid-row: 1; }
   .history-year { height: 350px; }
+  .cbc-history-check, .cbc-outlook-check { grid-template-columns: 1fr; }
+  .reserve-stress { grid-template-columns: 1fr auto; }
+  .reserve-stress i { display: none; }
+  .cbc-federal-check > div { grid-template-columns: 1fr; }
+  .cbc-federal-check > div span { border-right: 0; border-bottom: 1px solid var(--ink); }
   .outlook-summary, .federal-bridge { grid-template-columns: 1fr; }
   .outlook-summary > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .outlook-header { display: none; }

@@ -72,6 +72,14 @@ export const sources: Record<string, Source> = {
     url: "https://www.mta.info/document/180056",
     note: "MTA operating resources, dedicated taxes and subsidies, expenses, and debt service.",
   },
+  cbc2027: {
+    id: "cbc2027",
+    institution: "Citizens Budget Commission",
+    title: "NYS & NYC FY 2027 Budget Briefing",
+    published: "July 16, 2026",
+    url: "https://cbcny.org/sites/default/files/media/files/CBCPRESENTATION_NYS-NYC-FY27-Briefing_07162026.pdf",
+    note: "Secondary analytical model used to sanity-check official totals and expose timing, classification, and structural-risk adjustments.",
+  },
 };
 
 export const fundLenses: Record<FundKey, {
@@ -184,3 +192,33 @@ export const mtaSnapshot = {
   debtService: 2.95,
   note: "Illustrative 2026 MTA plan values. Dedicated resources and capital lockboxes cannot simply be repurposed for unrelated state needs.",
 };
+
+export const cbcChecks = {
+  revenue: {
+    assemblyPitAndBusiness: 101.883,
+    cbcPitAndBusiness: 102.7,
+  },
+  adjustedSpending: {
+    startYear: 2017,
+    start: 96,
+    endYear: 2027,
+    end: 174,
+    inflationBenchmark: 133,
+    excessOverInflation: 41,
+  },
+  structuralGap: {
+    official: 14.741,
+    timingAdjustments: 3.111,
+    temporaryTaxSurcharges: 4.896,
+  },
+  reserves: {
+    principal: 15.1,
+    typicalRecessionLow: 35,
+    typicalRecessionHigh: 50,
+    cbcTargetShareOfSof: 22,
+  },
+  federal: {
+    snapAdministration: 0.205,
+    snapCostShift: 1.2,
+  },
+} as const;
