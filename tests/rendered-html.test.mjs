@@ -20,6 +20,8 @@ test("server-renders the complete NY budget visual essay", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>New York’s Budget, Explained/);
+  assert.match(html, /<meta property="og:image" content="http:\/\/localhost\/og\.png"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
   assert.match(html, /The New York budget is not one pile of money/);
   assert.match(html, /Where the money comes from/);
   assert.match(html, /Where the money goes/);

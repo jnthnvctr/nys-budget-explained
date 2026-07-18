@@ -65,7 +65,7 @@ export function RevenueMap() {
             That concentration amplifies market swings.
           </p>
         )}
-        <a href={(tax?.id === "pit" ? sources.pitRisk : sources.openBudget).url} target="_blank" rel="noreferrer">
+        <a href={(tax ? sources.assemblyRevenue : family?.id === "taxes" ? sources.openBudget : sources.osc2027).url} target="_blank" rel="noreferrer">
           Check the primary source ↗
         </a>
       </aside>

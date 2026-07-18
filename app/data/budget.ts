@@ -56,6 +56,14 @@ export const sources: Record<string, Source> = {
     url: "https://www.osc.ny.gov/reports/finance/2022-fcr/implications-future",
     note: "Top 1.2% of filers generated 42% of PIT liability in SFY 2020.",
   },
+  assemblyRevenue: {
+    id: "assemblyRevenue",
+    institution: "NYS Assembly Ways and Means Committee",
+    title: "2026 Economic and Revenue Report",
+    published: "February 2026",
+    url: "https://www2.nyassembly.gov/Reports/WAM/2026_economic_revenue/2026_report.pdf",
+    note: "Pre-enactment legislative forecast used only for the composition of the tax mix.",
+  },
   mta: {
     id: "mta",
     institution: "Metropolitan Transportation Authority",
@@ -103,8 +111,8 @@ export const fundLenses: Record<FundKey, {
 export const taxMix = [
   { id: "pit", label: "Personal income tax", value: 73.279, constraint: "generally available" as Constraint, note: "The largest tax stream—and the one most exposed to bonuses and capital gains." },
   { id: "business", label: "Business taxes", value: 28.604, constraint: "generally available" as Constraint, note: "Includes the Pass-Through Entity Tax, which complicates year-to-year comparisons." },
-  { id: "consumption", label: "Sales, use & excise", value: 24.439, constraint: "mixed" as "mixed", note: "Moves with household spending; some components are dedicated." },
-  { id: "other", label: "Other taxes", value: 3.064, constraint: "mixed" as "mixed", note: "Includes estate, real-estate transfer and other smaller sources." },
+  { id: "consumption", label: "Sales, use & excise", value: 24.439, constraint: "mixed" as Constraint, note: "Moves with household spending; some components are dedicated." },
+  { id: "other", label: "Other taxes", value: 3.064, constraint: "mixed" as Constraint, note: "Includes estate, real-estate transfer and other smaller sources." },
 ];
 
 export const revenueFamilies = [
