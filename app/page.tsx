@@ -1,7 +1,10 @@
 import { ChapterNav } from "@/app/components/chapter-nav";
 import { FundLens } from "@/app/components/fund-lens";
+import { FederalBridge } from "@/app/components/federal-bridge";
+import { HistoryChart } from "@/app/components/history-chart";
 import { MtaExplainer } from "@/app/components/mta-explainer";
 import { RevenueMap } from "@/app/components/revenue-map";
+import { OutlookChart } from "@/app/components/outlook-chart";
 import { SpendingMap } from "@/app/components/spending-map";
 import { sources } from "@/app/data/budget";
 
@@ -95,7 +98,7 @@ export default function Home() {
             <h2>What changed since 2016?</h2>
             <p>Nominal growth is only the first answer. Inflation, population and accounting changes alter what the comparison means.</p>
           </div>
-          <div className="placeholder-viz"><p>2016 → 2027 comparison</p></div>
+          <HistoryChart />
         </section>
 
         <section className="chapter chapter--risk" id="outlook">
@@ -104,7 +107,12 @@ export default function Home() {
             <h2>What happens next?</h2>
             <p>The official plan projects spending above receipts through 2030. Flat reserves mean less protection as the budget grows.</p>
           </div>
-          <div className="placeholder-viz"><p>Official outlook and federal funding bridge</p></div>
+          <OutlookChart />
+          <div className="section-break">
+            <p className="chapter-number">The federal bridge</p>
+            <h3>When Washington pays less, New York does not automatically need less.</h3>
+          </div>
+          <FederalBridge />
         </section>
       </article>
 
