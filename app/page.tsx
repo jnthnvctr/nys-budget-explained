@@ -1,5 +1,8 @@
 import { ChapterNav } from "@/app/components/chapter-nav";
 import { FundLens } from "@/app/components/fund-lens";
+import { MtaExplainer } from "@/app/components/mta-explainer";
+import { RevenueMap } from "@/app/components/revenue-map";
+import { SpendingMap } from "@/app/components/spending-map";
 import { sources } from "@/app/data/budget";
 
 const chapters = [
@@ -65,10 +68,7 @@ export default function Home() {
             <h2>Where the money comes from</h2>
             <p>Taxes provide the flexible core. Federal grants, fees and dedicated assessments arrive with instructions attached.</p>
           </div>
-          <div className="placeholder-viz" aria-label="Revenue explorer loading in this first build">
-            <p>Interactive revenue map</p>
-            <span>State taxes</span><span>Federal grants</span><span>Fees &amp; other</span>
-          </div>
+          <RevenueMap />
         </section>
 
         <section className="chapter" id="spending">
@@ -77,7 +77,7 @@ export default function Home() {
             <h2>Where the money goes</h2>
             <p>Health and education dominate recurring state spending. But their funding mixes—and their exposure to Washington—are very different.</p>
           </div>
-          <div className="placeholder-viz"><p>Interactive spending map</p></div>
+          <SpendingMap />
         </section>
 
         <section className="chapter chapter--dark" id="mta">
@@ -86,7 +86,7 @@ export default function Home() {
             <h2>A budget inside the budget</h2>
             <p>The MTA receives state-connected money, but fares, tolls, dedicated taxes, lockboxes and debt each have their own destination.</p>
           </div>
-          <div className="placeholder-viz placeholder-viz--dark"><p>MTA funding explainer</p></div>
+          <MtaExplainer />
         </section>
 
         <section className="chapter" id="history">

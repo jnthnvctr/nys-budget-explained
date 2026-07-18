@@ -109,6 +109,59 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--dedicated); out
 .takeaway { max-width: 900px; margin: 70px auto 0; padding: 22px 0; border-block: 3px double var(--ink); display: grid; grid-template-columns: 180px 1fr; gap: 30px; }
 .takeaway span { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
 .takeaway p { margin: 0; font: 24px/1.35 var(--display); }
+
+.revenue-map, .spending-map, .mta-explainer { max-width: 1100px; margin: 0 auto; }
+.revenue-rail { display: grid; grid-template-columns: 1.2fr 1fr .8fr; min-height: 250px; align-items: end; border-bottom: 1px solid var(--ink); }
+.revenue-family { min-height: 180px; padding: 24px; border: 0; border-right: 1px solid var(--paper); color: white; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; transition: filter .2s ease, transform .2s ease; }
+.revenue-family:hover { filter: brightness(1.08); }
+.revenue-family[aria-pressed="true"] { transform: translateY(-12px); }
+.revenue-family--taxes { height: 250px; background: var(--state); }
+.revenue-family--federal { height: 220px; background: var(--federal); }
+.revenue-family--other { height: 190px; background: var(--dedicated); }
+.revenue-family span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.revenue-family strong { margin-top: 14px; font: 38px/1 var(--display); }
+.revenue-family small { margin-top: 8px; font-size: 10px; }
+.tax-breakdown { margin-top: 50px; }
+.chart-title { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
+.tax-bars { padding: 22px 0; }
+.tax-bars button { width: 100%; min-height: 48px; padding: 6px 12px; border: 0; background: linear-gradient(to right, color-mix(in srgb, var(--state) 85%, white) var(--share), transparent var(--share)); color: var(--ink); display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; cursor: pointer; }
+.tax-bars button + button { margin-top: 5px; }
+.tax-bars button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--risk); }
+.tax-bars button span { color: var(--white); font-size: 12px; font-weight: 700; }
+.tax-bars button strong { padding-left: 12px; }
+.selection-note { margin: 45px 0 0 auto; max-width: 620px; padding: 30px; border: 1px solid var(--ink); background: var(--white); }
+.selection-note h3 { margin: 0 0 12px; font: 36px/1 var(--display); }
+.selection-note > p:not(.eyebrow):not(.big-share) { font: 18px/1.45 var(--display); }
+.constraint-pill { display: inline-block; margin-bottom: 8px; padding: 5px 8px; border: 1px solid currentColor; color: var(--risk); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.margin-note { padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px !important; }
+.selection-note a, .mta-note a { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+
+.spending-map { display: grid; grid-template-columns: 1.35fr .65fr; gap: 60px; align-items: start; }
+.spending-chart button { width: 100%; min-height: 50px; padding: 7px 0; display: grid; grid-template-columns: 170px 1fr 45px; gap: 14px; align-items: center; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.spending-chart button[aria-pressed="true"] { color: var(--risk); }
+.spending-chart button span { font-size: 12px; }
+.spending-chart button i { display: block; width: var(--width); max-width: 100%; height: 18px; background: currentColor; opacity: .85; }
+.spending-chart button strong { text-align: right; font-size: 13px; }
+.selection-note--spend { margin: 0; position: sticky; top: 85px; }
+.big-share { margin: 8px 0 18px; color: var(--state); font: 90px/.85 var(--display); letter-spacing: -.07em; }
+.funding-meter { margin: 30px 0 15px; display: grid; grid-template-columns: 1fr 42px; gap: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.funding-meter > span { grid-column: 1 / -1; }
+.funding-meter > div { height: 9px; background: var(--paper-2); }
+.funding-meter i { display: block; height: 100%; background: var(--federal); }
+.funding-meter strong { text-align: right; }
+
+.mta-explainer { display: grid; grid-template-columns: 1.3fr .7fr; gap: 70px; align-items: start; }
+.mta-sources, .mta-destinations { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.5); }
+.mta-sources > div, .mta-destinations > div { min-height: 155px; padding: 18px; border-right: 1px solid rgba(255,255,255,.35); display: flex; flex-direction: column; }
+.mta-sources > div:last-child, .mta-destinations > div:last-child { border-right: 0; }
+.mta-sources span, .mta-destinations span, .mta-sources small, .mta-destinations small { font-size: 9px; text-transform: uppercase; letter-spacing: .07em; }
+.mta-sources strong, .mta-destinations strong { margin: auto 0 12px; font: 25px/1 var(--display); }
+.mta-highlight { background: var(--dedicated); color: var(--ink); }
+.mta-arrow { padding: 25px; text-align: center; color: #ebbc69; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+.mta-note { padding-left: 30px; border-left: 1px solid rgba(255,255,255,.45); }
+.mta-note > p { font: 18px/1.45 var(--display); }
+.mta-total { font: 55px/1 var(--display) !important; }
+.mta-total span { display: block; margin-top: 9px; font: 10px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .07em; }
 .placeholder-viz { min-height: 380px; max-width: 1100px; margin: 0 auto; border: 1px solid currentColor; padding: 30px; display: flex; gap: 8px; align-items: end; background: repeating-linear-gradient(-45deg, transparent, transparent 10px, color-mix(in srgb, currentColor 5%, transparent) 10px, color-mix(in srgb, currentColor 5%, transparent) 11px); }
 .placeholder-viz p { align-self: start; margin: 0 auto 0 0; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; }
 .placeholder-viz span { padding: 12px; background: var(--state); color: white; }
@@ -144,6 +197,15 @@ footer a { justify-self: end; }
   .source-grid a { border-right: 0; }
   footer { grid-template-columns: 1fr; }
   footer a { justify-self: start; }
+  .revenue-rail { grid-template-columns: 1fr; }
+  .revenue-family, .revenue-family--taxes, .revenue-family--federal, .revenue-family--other { height: auto; min-height: 130px; }
+  .revenue-family[aria-pressed="true"] { transform: none; box-shadow: inset 0 0 0 3px var(--white); }
+  .spending-map, .mta-explainer { grid-template-columns: 1fr; }
+  .spending-chart button { grid-template-columns: 130px 1fr 38px; }
+  .selection-note--spend { position: static; }
+  .mta-sources, .mta-destinations { grid-template-columns: 1fr; }
+  .mta-sources > div, .mta-destinations > div { min-height: 120px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.35); }
+  .mta-note { padding: 25px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.45); }
 }
 
 @media (prefers-reduced-motion: reduce) {
