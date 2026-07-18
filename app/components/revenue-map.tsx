@@ -45,6 +45,7 @@ export function RevenueMap() {
               onClick={() => setSelected({ kind: "tax", id: item.id })}
             >
               <span>{item.label}</span>
+              <i aria-hidden="true" />
               <strong>{formatBillions(item.value)}</strong>
             </button>
           ))}

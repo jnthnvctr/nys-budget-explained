@@ -20,6 +20,7 @@ const chapters = [
 export default function Home() {
   return (
     <main>
+      <a className="skip-link" href="#size">Skip to the budget explanation</a>
       <header className="masthead">
         <a className="wordmark" href="#top" aria-label="New York's Budget, Explained — home">
           NY · FYI
@@ -49,7 +50,7 @@ export default function Home() {
 
       <ChapterNav chapters={chapters} />
 
-      <article>
+      <article aria-label="New York State budget visual essay">
         <section className="chapter" id="size">
           <div className="chapter-heading">
             <p className="chapter-number">01 · The total</p>
